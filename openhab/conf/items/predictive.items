@@ -1,0 +1,82 @@
+// Згенеровано scripts/generate.js. Не редагуйте вручну.
+Group gPersist "Items для rrd4j"
+Group gChart_Temp "Температура: вимір, уставка, ПІ-базова"
+Group gChart_Power "Потужність обігріву"
+Group gChart_Forecast "Прогноз на 1 год проти факту"
+Group gChart_Raw "Сирий і очищений сигнал"
+Group gChart_Err "Похибка моделі"
+Group gChart_Train "Навчальні дані: ΔT факт і прогноз"
+Group gChart_Forget "Коефіцієнт забування RLS"
+Group gChart_Weight "Вага енергії λ в MPC"
+Group gChart_K "Адаптивний поріг викидів k"
+Group gChart_Energy "Енергія, кВт·год"
+Group gChart_Comfort "Помилка комфорту RMSE"
+
+Number Room_Setpoint "Уставка комфорту [%.1f °C]" <temperature> (gPersist)
+Switch Demo_ColdSnap "Демо: холодний фронт" <switch>
+Switch Demo_WindowOpen "Демо: відчинене вікно" <switch>
+Switch Demo_SensorFault "Демо: збій датчика (викиди)" <switch>
+Switch Demo_PlantDrift "Демо: змінилась динаміка кімнати" <switch>
+Switch Demo_Retrain "Перенавчити модель" <switch>
+Switch Demo_ResetModel "Скинути модель" <switch>
+Switch Self_Tuning "Самонастроювання" <switch> (gPersist)
+Switch Perf_Reset "Скинути статистику" <switch>
+String Sim_Time "Симульований час [%s]" <time>
+Number Room_Temp_Raw "Сирий датчик [%.2f °C]" <temperature> (gPersist, gChart_Raw)
+Number Room_Temp "Температура, очищена [%.2f °C]" <temperature> (gPersist, gChart_Temp, gChart_Forecast, gChart_Raw)
+Number Room_Temp_True "Температура, істина симулятора [%.2f °C]" <temperature> (gPersist)
+Number Outdoor_Temp "Надворі [%.1f °C]" <temperature> (gPersist)
+Number Solar_Level "Сонячне освітлення [%d %%]" <sun> (gPersist)
+Number Occupancy "Присутність [%d]" <motion> (gPersist)
+String Pre_Quality "Якість відліку [JS(quality_label.js):%s]" <alarm>
+Number Pre_OutlierK "Поріг викидів k·σ [%.2f]" <line> (gPersist, gChart_K)
+Number Pre_BadRate "Відкинуто відліків, останні 200 [%.1f %%]" <line> (gPersist)
+Number Pre_BadCount "Відкинуто відліків усього [%d]" <line> (gPersist)
+Number Pre_TempNorm "Нормалізована температура 0…1 [%.3f]" <line> (gPersist)
+Number Feat_Rate "Ознака: швидкість зміни [%.2f °C/год]" <line> (gPersist)
+Number Feat_Mean6 "Ознака: середнє за 1 год [%.2f °C]" <line> (gPersist)
+Number Feat_Delta "Ознака: T_кімн − T_надвір [%.1f °C]" <line> (gPersist)
+Number Model_Pred1 "Прогноз T на наступний крок [%.2f °C]" <line> (gPersist)
+Number Model_Fcst6 "Прогноз, зроблений 1 год тому [%.2f °C]" <line> (gPersist, gChart_Forecast)
+Number Model_Horizon "Прогноз T через 2 год за планом [%.2f °C]" <line> (gPersist)
+Number Model_Residual "Залишок моделі ΔT [%.3f °C]" <line> (gPersist)
+Number Model_MAE "MAE (1 крок), ковзне [%.3f °C]" <chart> (gPersist, gChart_Err)
+Number Model_RMSE "RMSE (1 крок) [%.3f °C]" <chart> (gPersist)
+Number Model_R2 "R² за ΔT [%.3f]" <chart> (gPersist)
+Number Model_MAE6 "MAE прогнозу на 1 год [%.3f °C]" <chart> (gPersist, gChart_Err)
+Number Model_MAE_Tree "MAE дерева регресії [%.3f °C]" <chart> (gPersist, gChart_Err)
+String Model_Active "Активна модель [%s]" <line>
+Number Model_Samples "Зразків у буфері навчання [%d]" <line> (gPersist)
+Number Model_Retrains "Перенавчань [%d]" <line> (gPersist)
+String Model_LastRetrain "Останнє перенавчання [%s]" <time>
+Number Train_Target "Навчальний зразок: ΔT факт [%.3f]" <line> (gPersist, gChart_Train)
+Number Train_Pred "Навчальний зразок: ΔT прогноз [%.3f]" <line> (gPersist, gChart_Train)
+Number Model_W0 "Вага ознаки «bias» [%.4f]" <line> (gPersist)
+Number Model_W1 "Вага ознаки «Tin−Tout» [%.4f]" <line> (gPersist)
+Number Model_W2 "Вага ознаки «ΔT_prev» [%.4f]" <line> (gPersist)
+Number Model_W3 "Вага ознаки «u[k−1]» [%.4f]" <line> (gPersist)
+Number Model_W4 "Вага ознаки «u[k−2]» [%.4f]" <line> (gPersist)
+Number Model_W5 "Вага ознаки «u[k−3]» [%.4f]" <line> (gPersist)
+Number Model_W6 "Вага ознаки «u[k−4]» [%.4f]" <line> (gPersist)
+Number Model_W7 "Вага ознаки «solar» [%.4f]" <line> (gPersist)
+Number Model_W8 "Вага ознаки «occupancy» [%.4f]" <line> (gPersist)
+Number Setpoint_Eff "Уставка за графіком [%.1f °C]" <temperature> (gPersist, gChart_Temp)
+Number Ctrl_Power "Потужність, предиктивний [%d %%]" <heating> (gPersist, gChart_Power)
+String Ctrl_Mode "Режим регулятора [JS(mode_label.js):%s]" <heating>
+String Ctrl_Plan "План потужності на 2 год, % [%s]" <line>
+Number Ctrl_Cost "Вартість плану J [%.2f]" <line> (gPersist)
+Number Base_Temp "Температура, ПІ-базова [%.2f °C]" <temperature> (gPersist, gChart_Temp)
+Number Base_Power "Потужність, ПІ-базова [%d %%]" <heating> (gPersist, gChart_Power)
+Number Tune_Forgetting "Коефіцієнт забування λf [%.4f]" <line> (gPersist, gChart_Forget)
+Number Tune_LearnRate "Швидкість навчання 1−λf [%.2f %%]" <line> (gPersist)
+Number Tune_Lambda "Вага енергії λ [%.3f]" <line> (gPersist, gChart_Weight)
+Number Perf_RMSE_Pred "Комфорт RMSE, предиктивний [%.2f °C]" <chart> (gPersist, gChart_Comfort)
+Number Perf_RMSE_Base "Комфорт RMSE, ПІ-базова [%.2f °C]" <chart> (gPersist, gChart_Comfort)
+Number Perf_Disc_Pred "Годин дискомфорту, предиктивний [%.1f год]" <chart> (gPersist)
+Number Perf_Disc_Base "Годин дискомфорту, ПІ-базова [%.1f год]" <chart> (gPersist)
+Number Perf_kWh_Pred "Енергія, предиктивний [%.1f кВт·год]" <energy> (gPersist, gChart_Energy)
+Number Perf_kWh_Base "Енергія, ПІ-базова [%.1f кВт·год]" <energy> (gPersist, gChart_Energy)
+Number Perf_Savings "Економія енергії проти ПІ [%.1f %%]" <energy> (gPersist)
+Number Perf_ComfortGain "Краща точність проти ПІ [%d %%]" <chart> (gPersist)
+String Sys_Alert "Остання тривога [%s]" <alarm>
+Number Sys_AlertCount "Тривог за сесію [%d]" <alarm> (gPersist)

@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Запустити openHAB", "type": "shell", "command": "docker compose up -d", "problemMatcher": [] },
+    { "label": "Логи openHAB", "type": "shell", "command": "docker compose logs -f openhab", "problemMatcher": [] },
+    { "label": "Тести", "type": "shell", "command": "node test/test.js", "problemMatcher": [] },
+    { "label": "Офлайн-прогін + графіки", "type": "shell", "command": "npm run offline", "problemMatcher": [] },
+    { "label": "Зупинити", "type": "shell", "command": "docker compose down", "problemMatcher": [] }
+  ]
+}

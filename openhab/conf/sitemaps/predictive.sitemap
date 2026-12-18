@@ -1,0 +1,135 @@
+sitemap predictive label="Predictive Control System" {
+    Frame label="Керування і сценарії" {
+        Text item=Sim_Time
+        Setpoint item=Room_Setpoint minValue=16 maxValue=24 step=0.5
+        Switch item=Demo_ColdSnap mappings=[ON="Холодний фронт"]
+        Switch item=Demo_WindowOpen mappings=[ON="Відчинити вікно"]
+        Switch item=Demo_SensorFault mappings=[ON="Збій датчика"]
+        Switch item=Demo_PlantDrift
+        Switch item=Demo_Retrain mappings=[ON="Перенавчити"]
+        Switch item=Demo_ResetModel mappings=[ON="Скинути модель"]
+        Switch item=Self_Tuning
+        Switch item=Perf_Reset mappings=[ON="Скинути статистику"]
+    }
+    Frame label="Поточний стан" {
+        Text item=Room_Temp
+        Text item=Setpoint_Eff
+        Text item=Ctrl_Power
+        Text item=Ctrl_Mode valuecolor=[Ctrl_Mode=="ANTICIPATING"="blue",Ctrl_Mode=="FALLBACK_PI"="orange",Ctrl_Mode=="HEATING"="red",Ctrl_Mode=="IDLE"="gray"]
+        Text item=Model_Pred1
+        Text item=Sys_Alert
+        Text item=Sys_AlertCount
+    }
+    Frame label="Порівняння: предиктивний регулятор і реактивний ПІ" {
+        Text item=Perf_RMSE_Pred
+        Text item=Perf_RMSE_Base
+        Text item=Perf_ComfortGain
+        Text item=Perf_Disc_Pred
+        Text item=Perf_Disc_Base
+        Text item=Perf_kWh_Pred
+        Text item=Perf_kWh_Base
+        Text item=Perf_Savings
+    }
+    Frame label="Дашборди" {
+        Text label="Предиктивне керування" icon="heating" {
+            Frame label="Рішення" {
+                Text item=Ctrl_Mode
+                Text item=Ctrl_Power
+                Text item=Ctrl_Plan
+                Text item=Ctrl_Cost
+                Text item=Model_Horizon
+                Text item=Tune_Lambda
+            }
+            Frame label="Графіки" {
+                Chart item=gChart_Temp period=h refresh=30000 legend=true
+                Chart item=gChart_Power period=h refresh=30000 legend=true
+                Chart item=gChart_Temp period=4h refresh=30000 legend=true
+            }
+        }
+        Text label="Попередня обробка" icon="line" {
+            Frame label="Очищення на edge" {
+                Text item=Room_Temp_Raw
+                Text item=Room_Temp
+                Text item=Pre_Quality
+                Text item=Pre_OutlierK
+                Text item=Pre_BadRate
+                Text item=Pre_BadCount
+            }
+            Frame label="Нормалізація і ознаки" {
+                Text item=Pre_TempNorm
+                Text item=Feat_Rate
+                Text item=Feat_Mean6
+                Text item=Feat_Delta
+                Text item=Outdoor_Temp
+                Text item=Solar_Level
+                Text item=Occupancy
+            }
+            Frame label="Графіки" {
+                Chart item=gChart_Raw period=h refresh=30000 legend=true
+            }
+        }
+        Text label="ML-модель (локальний висновок)" icon="chart" {
+            Frame label="Метрики" {
+                Text item=Model_Active
+                Text item=Model_MAE
+                Text item=Model_RMSE
+                Text item=Model_R2
+                Text item=Model_MAE6
+                Text item=Model_MAE_Tree
+                Text item=Model_Residual
+                Text item=Model_Pred1
+                Text item=Model_Fcst6
+            }
+            Frame label="Параметри моделі" {
+                Text item=Model_W0
+                Text item=Model_W1
+                Text item=Model_W2
+                Text item=Model_W3
+                Text item=Model_W4
+                Text item=Model_W5
+                Text item=Model_W6
+                Text item=Model_W7
+                Text item=Model_W8
+            }
+            Frame label="Графіки" {
+                Chart item=gChart_Forecast period=h refresh=30000 legend=true
+                Chart item=gChart_Err period=h refresh=30000 legend=true
+                Chart item=gChart_Train period=h refresh=30000 legend=true
+            }
+        }
+        Text label="Самонастроювання" icon="settings" {
+            Frame label="Параметри, що налаштовуються" {
+                Text item=Self_Tuning
+                Text item=Tune_Forgetting
+                Text item=Tune_LearnRate
+                Text item=Pre_OutlierK
+                Text item=Tune_Lambda
+            }
+            Frame label="Перенавчання" {
+                Text item=Model_Retrains
+                Text item=Model_LastRetrain
+                Text item=Model_Samples
+            }
+            Frame label="Графіки" {
+                Chart item=gChart_Forget period=h refresh=30000 legend=true
+                Chart item=gChart_Weight period=h refresh=30000 legend=true
+                Chart item=gChart_K period=h refresh=30000 legend=true
+            }
+        }
+        Text label="Продуктивність" icon="energy" {
+            Frame label="Порівняння" {
+                Text item=Perf_RMSE_Pred
+                Text item=Perf_RMSE_Base
+                Text item=Perf_Disc_Pred
+                Text item=Perf_Disc_Base
+                Text item=Perf_kWh_Pred
+                Text item=Perf_kWh_Base
+                Text item=Perf_Savings
+            }
+            Frame label="Графіки" {
+                Chart item=gChart_Comfort period=h refresh=30000 legend=true
+                Chart item=gChart_Energy period=h refresh=30000 legend=true
+            }
+        }
+    }
+}
